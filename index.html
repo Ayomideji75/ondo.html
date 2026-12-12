@@ -263,6 +263,7 @@ const h=live?`<p class="now">Happening now<small>Ekimogun Day is on until 7 pm a
 document.querySelectorAll(".cd").forEach(e=>{if(e.dataset.h!==h){e.innerHTML=h;e.dataset.h=h}})}
 tick();timer=setInterval(tick,1000);
 document.querySelectorAll(".vid source").forEach(s=>s.addEventListener("error",()=>{s.closest("video").hidden=true}));
+document.addEventListener("error",e=>{const t=e.target;if(t.tagName==="IMG"){const b=t.closest("button.gimg");(b||t).hidden=true}},true); // hide photos that have not been uploaded yet
 document.querySelectorAll("form").forEach(f=>f.addEventListener("submit",async e=>{e.preventDefault();const m=f.querySelector(".msg");m.className="msg show";m.textContent="Sending…";
 try{const r=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:new URLSearchParams(new FormData(f)).toString()});if(!r.ok)throw 0;m.textContent="Thank you. We have received your message.";f.reset()}
 catch(_){m.className="msg err show";m.textContent="We couldn’t send this form. Please call 204-805-7885 or 204-963-3171."}}));
